@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#55463d">
+  <title>Una melodía llamada Virlis</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <div class="fondo">
+    <header class="encabezado">
+      <span class="ornamento">✦ ❀ ✦</span>
+      <p class="subtitulo">UN REGALO HECHO CON AMOR</p>
+      <h1>Una melodía<br><em>llamada Virlis</em></h1>
+      <p class="frase">Una melodía hecha de recuerdos</p>
+      <span class="linea"></span>
+    </header>
+
+    <main>
+      <section class="bienvenida" id="bienvenida">
+        <div class="piano">♫</div>
+        <h2>Para una persona extraordinaria</h2>
+        <p>
+          Hay personas que convierten los días comunes
+          en recuerdos inolvidables. Este pequeño universo
+          está dedicado a ti.
+        </p>
+        <button id="comenzar">Descubrir las sorpresas</button>
+      </section>
+
+      <section id="calendario" class="oculto">
+        <div class="titulo-seccion">
+          <span>✧</span>
+          <h2>Nuestros 31 recuerdos</h2>
+          <p>Cada día guarda un pequeño detalle para ti.</p>
+        </div>
+        <div id="dias" class="dias"></div>
+      </section>
+
+      <section id="sorpresa" class="oculto">
+        <button id="volver" class="boton-volver">← Volver al calendario</button>
+        <div id="contenido-sorpresa"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Hecho con amor, para Virlis</p>
+      <span>❀ ✧ ❀</span>
+    </footer>
+  </div>
+
+  <audio id="reproductor" loop></audio>
+  <script src="js/sorpresas.js"></script>
+  <script src="js/musica.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
