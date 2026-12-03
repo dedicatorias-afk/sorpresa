@@ -1,0 +1,770 @@
+/* ==========================================
+   UNA MELODÍA LLAMADA VIRLIS
+   Diseño beige, sencillo y delicado
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap');
+
+:root {
+  --marfil: #f2ebdd;
+  --champagne: #d7c4a2;
+  --oro: #a78a65;
+  --rosa: #b68c88;
+  --marron: #55463d;
+  --blanco: #fffaf0;
+}
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #e6dccb;
+  color: var(--marron);
+  font-family: 'Cormorant Garamond', serif;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* FONDO */
+
+.fondo {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      #fffaf055,
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      #d7c4a233,
+      transparent 40%
+    ),
+    #e6dccb;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+  padding: 35px 20px 20px;
+  text-align: center;
+}
+
+.encabezado h1 {
+  margin: 0;
+  color: var(--marron);
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(42px, 7vw, 65px);
+  font-weight: 400;
+}
+
+.frase {
+  color: var(--oro);
+  font-size: 21px;
+  font-style: italic;
+  text-align: center;
+}
+
+.bienvenida {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.bienvenida h2 {
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.bienvenida p {
+  font-size: 21px;
+  line-height: 1.6;
+}
+
+/* BOTONES */
+
+#comenzar,
+#volver {
+  display: inline-block;
+  margin: 20px auto;
+  padding: 13px 28px;
+  border: 1px solid var(--oro);
+  border-radius: 30px;
+  background: var(--marron);
+  color: var(--marfil);
+  font-size: 18px;
+  transition: transform .3s ease, background .3s ease;
+}
+
+#comenzar:hover,
+#volver:hover {
+  transform: translateY(-3px);
+  background: var(--oro);
+}
+
+/* CALENDARIO */
+
+#calendario {
+  max-width: 1050px;
+  margin: auto;
+  padding: 20px;
+}
+
+#calendario h2 {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.dias {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin: 30px auto;
+}
+
+.dia {
+  min-height: 115px;
+  padding: 14px 8px;
+  border: 1px solid var(--champagne);
+  border-radius: 12px;
+  background: var(--blanco);
+  color: var(--marron);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 16px;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.dia:not(:disabled):hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px #55463d22;
+}
+
+.dia:disabled {
+  cursor: not-allowed;
+  opacity: .65;
+}
+
+.dia .numero {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.dia .icono {
+  font-size: 27px;
+}
+
+.dia.especial {
+  border: 2px solid var(--oro);
+  background: #f5ead8;
+}
+
+/* TARJETA DE SORPRESA */
+
+.tarjeta-sorpresa {
+  width: calc(100% - 30px);
+  max-width: 720px;
+  margin: 30px auto;
+  padding: 35px;
+  border: 1px solid var(--champagne);
+  border-radius: 15px;
+  background: var(--blanco);
+  text-align: center;
+  box-shadow: 0 10px 30px #55463d12;
+}
+
+.tarjeta-sorpresa h2 {
+  color: var(--marron);
+  font-family: 'Great Vibes', cursive;
+  font-size: 39px;
+  font-weight: 400;
+}
+
+.tarjeta-sorpresa p {
+  color: var(--marron);
+  font-size: 21px;
+  line-height: 1.6;
+}
+
+.subtitulo {
+  color: var(--oro) !important;
+  font-size: 13px !important;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.ornamento {
+  display: block;
+  margin-top: 22px;
+  color: var(--oro);
+  letter-spacing: 8px;
+}
+
+/* IMÁGENES */
+
+.imagen-recuerdo {
+  max-width: 100%;
+  margin: 20px auto;
+}
+
+.imagen-recuerdo img {
+  display: block;
+  width: 100%;
+  max-width: 450px;
+  margin: auto;
+  border: 6px solid var(--blanco);
+  box-shadow: 0 8px 20px #55463d22;
+}
+
+/* SOBRE Y CARTA */
+
+.sobre {
+  margin: 25px auto;
+  font-size: 75px;
+  text-align: center;
+}
+
+.carta {
+  padding: 25px;
+  border: 1px solid var(--champagne);
+  background: #fffaf0;
+  text-align: left;
+}
+
+.carta p {
+  line-height: 1.8;
+}
+
+/* ==========================================
+   EXPERIENCIAS ANIMADAS
+   Mantienen la paleta beige original
+========================================== */
+
+.escena-sorpresa {
+  padding: 25px 10px;
+  margin: 25px auto;
+  overflow: hidden;
+  position: relative;
+}
+
+.escena-sorpresa h2 {
+  margin-top: 18px;
+}
+
+.revelacion {
+  opacity: 0;
+  transform: translateY(22px);
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.revelacion.visible {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 2000px;
+  overflow: visible;
+}
+
+.boton-revelar {
+  margin: 22px auto;
+  display: inline-block;
+  padding: 12px 25px;
+  border: 1px solid var(--oro);
+  border-radius: 30px;
+  background: var(--marron);
+  color: var(--marfil);
+  font-size: 17px;
+  transition: background .3s ease, transform .3s ease;
+}
+
+.boton-revelar:hover {
+  background: var(--oro);
+  transform: translateY(-2px);
+}
+
+/* PERFUME */
+
+.escena-perfume {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.fragancia {
+  position: relative;
+  width: 115px;
+  height: 155px;
+  margin: 25px auto;
+  animation: perfumeFlota 3s ease-in-out infinite;
+  filter: drop-shadow(0 12px 12px #a78a6533);
+}
+
+.perfume-tapa {
+  width: 34px;
+  height: 20px;
+  margin: auto;
+  background: linear-gradient(90deg, #a78a65, #e7d2a8, #a78a65);
+  border-radius: 5px 5px 2px 2px;
+}
+
+.perfume-cuello {
+  width: 43px;
+  height: 17px;
+  margin: auto;
+  background: #e8d9bd;
+  border: 1px solid #c5a879;
+}
+
+.perfume-frasco {
+  width: 105px;
+  height: 112px;
+  margin: auto;
+  position: relative;
+  border: 2px solid #c6a879;
+  border-radius: 22px 22px 30px 30px;
+  background: linear-gradient(
+    110deg,
+    #ffffffbb,
+    #e8d7b477 45%,
+    #fffaf0cc
+  );
+  box-shadow: inset 8px 0 12px #ffffff99;
+  overflow: hidden;
+}
+
+.perfume-liquido {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 42%;
+  background: linear-gradient(#d7c4a288, #b68c8877);
+  transition: height 1.5s ease;
+}
+
+.perfume-etiqueta {
+  position: absolute;
+  top: 35px;
+  left: 12px;
+  right: 12px;
+  padding: 8px 2px;
+  background: #fffaf0dd;
+  border: 1px solid var(--champagne);
+  color: var(--oro);
+  font-family: 'Great Vibes', cursive;
+  font-size: 19px;
+}
+
+.escena-perfume.activo .perfume-liquido {
+  height: 80%;
+}
+
+.particula {
+  position: absolute;
+  color: var(--oro);
+  font-size: 19px;
+  opacity: 0;
+  animation: particulaSube 2.8s ease-in-out infinite;
+}
+
+.particula:nth-child(2) {
+  animation-delay: .5s;
+  left: 20%;
+}
+
+.particula:nth-child(3) {
+  animation-delay: 1s;
+  right: 20%;
+}
+
+.particula:nth-child(4) {
+  animation-delay: 1.5s;
+  left: 35%;
+}
+
+.escena-perfume.activo .particula {
+  opacity: 1;
+}
+
+/* SOBRE Y CARTA */
+
+.escena-sobre {
+  font-size: 85px;
+  margin: 30px auto;
+  display: inline-block;
+  animation: sobreFlota 2.5s ease-in-out infinite;
+}
+
+.escena-sobre.abierto {
+  animation: sobreAbre 1s forwards;
+}
+
+/* CAJITA MUSICAL */
+
+.escena-caja {
+  font-size: 85px;
+  margin: 30px auto;
+  display: inline-block;
+  transform-origin: center bottom;
+  animation: cajaFlota 3s ease-in-out infinite;
+}
+
+.escena-caja.abierta {
+  animation: cajaAbre 1s ease forwards;
+}
+
+/* FLORES */
+
+.jardin-animado {
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-size: 42px;
+  margin: 25px auto;
+}
+
+.jardin-animado span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(35px) scale(.4);
+}
+
+.jardin-animado.florecido span {
+  animation: florecer 1.2s ease forwards;
+}
+
+.jardin-animado.florecido span:nth-child(2) {
+  animation-delay: .25s;
+}
+
+.jardin-animado.florecido span:nth-child(3) {
+  animation-delay: .5s;
+}
+
+/* FOTOGRAFÍAS */
+
+.marco-recuerdo {
+  display: inline-block;
+  max-width: 100%;
+  padding: 12px;
+  margin: 20px auto;
+  background: linear-gradient(135deg, #fffaf0, #d7c4a2, #fffaf0);
+  border: 1px solid var(--oro);
+  box-shadow: 0 12px 25px #55463d25;
+  animation: marcoAparece 1.5s ease both;
+}
+
+.marco-recuerdo img {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  max-height: 380px;
+  object-fit: cover;
+  border: 5px solid #fffaf0;
+}
+
+.texto-marco {
+  padding-top: 12px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 27px;
+  color: var(--marron);
+}
+
+/* ANIMACIONES */
+
+@keyframes perfumeFlota {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@keyframes particulaSube {
+  0% {
+    transform: translateY(35px) scale(.5);
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-75px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes sobreFlota {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+
+@keyframes sobreAbre {
+  to {
+    transform: scale(1.35) translateY(-25px);
+    opacity: 0;
+  }
+}
+
+@keyframes cajaFlota {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes cajaAbre {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2) rotate(-5deg);
+  }
+
+  100% {
+    transform: scale(1.35) translateY(-20px);
+    opacity: 0;
+  }
+}
+
+@keyframes florecer {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes marcoAparece {
+  from {
+    opacity: 0;
+    transform: scale(.8) rotate(-4deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* ==========================================
+   EXPERIENCIA ESPECIAL DE CUMPLEAÑOS
+========================================== */
+
+.cumpleanos {
+  max-width: 760px;
+  padding: 35px;
+  overflow: hidden;
+}
+
+.decoracion-cumple {
+  color: var(--oro);
+  font-size: 30px;
+  letter-spacing: 10px;
+  margin: 15px auto;
+}
+
+.introduccion-cumple {
+  max-width: 520px;
+  margin: 20px auto 30px;
+}
+
+.sobre-animado {
+  padding: 25px;
+  margin: 25px auto;
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.sobre-figura {
+  font-size: 85px;
+  animation: sobreFlota 2.5s ease-in-out infinite;
+}
+
+.sobre-animado p {
+  font-family: 'Great Vibes', cursive;
+  font-size: 28px;
+}
+
+.sobre-animado button {
+  padding: 12px 25px;
+  border: 1px solid var(--oro);
+  border-radius: 30px;
+  background: var(--marron);
+  color: var(--marfil);
+  font-size: 17px;
+}
+
+.sobre-animado.sobre-abierto {
+  animation: sobreAbre 1s forwards;
+}
+
+/* PAPEL DE LA CARTA */
+
+.papel-carta {
+  max-width: 620px;
+  margin: 30px auto;
+  padding: 30px;
+  border: 1px solid var(--champagne);
+  background: #fffaf0;
+  box-shadow: 0 8px 25px #55463d15;
+  animation: aparecer 1s ease both;
+}
+
+.adorno-carta {
+  color: var(--oro);
+  font-size: 30px;
+  text-align: center;
+}
+
+.encabezado-carta {
+  color: var(--oro) !important;
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px !important;
+  text-align: center;
+}
+
+.texto-carta {
+  color: var(--marron);
+  font-size: 19px;
+  line-height: 1.9;
+  text-align: left;
+  white-space: pre-line;
+}
+
+.firma-carta {
+  margin-top: 30px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 29px !important;
+  text-align: right;
+}
+
+/* MENSAJE FINAL */
+
+.final-cumple {
+  margin: 35px auto 10px;
+  padding: 25px;
+  border-top: 1px solid var(--champagne);
+  animation: aparecer 1.5s ease both;
+}
+
+.final-cumple h2 {
+  font-size: 38px;
+}
+
+.final-cumple span {
+  color: var(--oro);
+  letter-spacing: 8px;
+}
+
+/* APARICIÓN */
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+  padding: 25px 15px;
+  color: var(--oro);
+  text-align: center;
+  font-size: 17px;
+}
+
+/* ==========================================
+   DISEÑO RESPONSIVE
+========================================== */
+
+@media (max-width: 700px) {
+  .dias {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .dia {
+    min-height: 100px;
+  }
+
+  .tarjeta-sorpresa {
+    padding: 25px 18px;
+  }
+
+  .papel-carta {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .dias {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .encabezado h1 {
+    font-size: 43px;
+  }
+
+  .tarjeta-sorpresa h2 {
+    font-size: 33px;
+  }
+
+  .texto-carta {
+    font-size: 17px;
+  }
+}
+
+/* RESPETAR PREFERENCIAS DE MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+  .fragancia,
+  .escena-sobre,
+  .escena-caja,
+  .particula,
+  .jardin-animado span,
+  .marco-recuerdo,
+  .sobre-figura {
+    animation: none !important;
+  }
+}
